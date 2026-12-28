@@ -1,0 +1,74 @@
+---
+title: "Identidad regional *y medios*"
+pagetitle: "Identidad regional y medios · Barómetro Regional Magallanes 2024"
+subtitle: "A qué lugar sienten que pertenecen las personas de Magallanes, si quisieran irse y cómo se informan sobre lo que ocurre en la región"
+description: "A qué lugar sienten que pertenecen las personas de Magallanes, si quisieran irse y cómo se informan sobre lo que ocurre en la región. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/identidad.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Fuerte Bulnes, Península de Brunswick", "53° 37′ 49″ S · 70° 55′ 03″ O")
+```
+
+```{r}
+principales(
+  c(P("A1", "Su región"),
+    "elige la región como el lugar al que pertenece, por sobre su ciudad, su comuna o el país."),
+  c(P("A2", "No"),
+    "no se cambiaría a vivir a otro lugar si dependiera de su decisión."),
+  c(P("E1_7", "Sí"),
+    "se informa por redes sociales sobre lo que ocurre en la región, más que por cualquier otro medio.")
+)
+```
+
+## Pertenencia y movilidad
+
+### Lugar de pertenencia {#a1}
+
+```{r}
+bloque("A1", "Si tuviera que definir el lugar o territorio al que usted pertenece, ¿qué lugar elegiría en primer lugar?")
+```
+
+La región es el primer referente de identificación (`r P("A1", "Su región")`), seguida de la ciudad (`r P("A1", "Su ciudad")`) y la comuna (`r P("A1", "Su comuna")`). En conjunto, `r P("A1", LOCAL)` se identifica con un espacio de la región, desde el barrio hasta la región misma, y `r P("A1", "Su país")` con el país. El sentido regional es más fuerte en el grupo ABC1 (`r P("A1", "Su región", "gse", "ABC1")`); en el D-E pesa más el barrio (`r P("A1", "Su barrio", "gse", "D-E")`).
+
+### Disposición a irse a vivir a otro lugar {#a2}
+
+```{r}
+bloque("A2", "Si de usted dependiera, ¿le gustaría cambiarse o irse a vivir a otro lugar?", orden = "fijo")
+```
+
+Siete de cada diez personas (`r P("A2", "No")`) no se cambiarían de lugar si dependiera de ellas. El deseo de irse disminuye con la edad: lo expresa `r P("A2", "Sí", "edad", "18-29")` de quienes tienen 18 a 29 años y `r P("A2", "Sí", "edad", "60+")` de las personas de 60 años o más.
+
+### Destino preferido {#a3}
+
+```{r}
+bloque("A3", "Si de usted dependiera, ¿se cambiaría a vivir a otro lugar dentro de la comuna, a otra comuna de la región, a otra región o a otro país?",
+  cruzar = FALSE, nota = paste0("Responden quienes quisieran irse a vivir a otro lugar (", sum(!is.na(br$A3)), " entrevistas); por su número se informa solo el total."))
+```
+
+Entre quienes quisieran cambiarse, más de la mitad iría a otra región del país (`r P("A3", "A otra Región")`) y tres de cada diez a otro país (`r P("A3", "A otro país")`).
+
+## Medios de comunicación
+
+### Medios para informarse sobre la región {#e1}
+
+```{r}
+multiple("E1",
+  c(E1_1 = "Canales de TV nacionales", E1_2 = "Canales de TV locales o regionales",
+    E1_3 = "Radios nacionales", E1_4 = "Radios locales o comunitarias",
+    E1_5 = "Sitios web de noticias nacionales", E1_6 = "Sitios web de noticias regionales",
+    E1_7 = "Redes sociales"),
+  "Normalmente, ¿usted se informa sobre las cosas que pasan en su región a través de…?",
+  nota = "Porcentaje que responde «Sí» a cada medio.")
+```
+
+Las redes sociales son el medio más extendido (`r P("E1_7", "Sí")`). En televisión, radio y sitios de noticias, los medios regionales superan siempre a los nacionales; la mayor distancia está en la radio (`r P("E1_4", "Sí")` frente a `r P("E1_3", "Sí")`). La televisión crece con la edad: los canales regionales informan a `r P("E1_2", "Sí", "edad", "18-29")` de los más jóvenes y a `r P("E1_2", "Sí", "edad", "60+")` de los mayores. Fuera de la provincia de Magallanes se usa más la radio local (`r P("E1_4", "Sí", "territorio", RR)`) y menos la televisión regional (`r P("E1_2", "Sí", "territorio", RR)`).
+
+### Medio que utiliza con mayor frecuencia {#e2}
+
+```{r}
+bloque("E2", "Y de los medios de comunicación que usted utiliza, ¿cuál es el más importante o el que utiliza con mayor frecuencia?")
+```
+
+Al elegir un solo medio, `r P("E2", REDES)` menciona las redes sociales. La edad marca la diferencia más amplia de este módulo: las eligen `r P("E2", REDES, "edad", "18-29")` de quienes tienen 18 a 29 años y `r P("E2", REDES, "edad", "60+")` de las personas de 60 años o más, entre quienes la televisión, nacional o regional, reúne `r P("E2", levels(br$E2)[1:2], "edad", "60+")`.

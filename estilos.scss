@@ -1,0 +1,649 @@
+/*-- scss:defaults --*/
+
+// Tipografía institucional UER-UMAG:
+// Asap en todo el sitio, la misma del informe impreso.
+// Estructura del sitio Barómetro Regional 2024; colores del informe del Barómetro.
+@import url("https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600&display=swap");
+
+$font-family-sans-serif: "Asap", system-ui, sans-serif;
+$font-size-root: 17.5px;
+$line-height-base: 1.62;
+
+$body-bg: #ffffff;
+$body-color: #1c1b2b;
+$primary: #205c7e;
+$link-color: #205c7e;
+$headings-color: #143f59;
+$headings-font-weight: 700;
+$toc-color: #b8402f;
+$footer-bg: #143f59;
+$footer-fg: #c3d8e2;
+
+/*-- scss:rules --*/
+
+:root {
+  --noche: #143f59;
+  --petroleo-gris: #4a6f86;
+  --coral: #e56356;
+  --petroleo: #205c7e;
+  --agua: #4db89a;
+  --tinta: #1c1b2b;
+  --tinta-2: #454354;
+  --tinta-3: #625f70;
+  --filete: #dcdae3;
+  --velo: #eff5f7;
+  --petroleo-claro: #93bfce;
+  --agua-clara: #a5e3d0;
+  color-scheme: light;
+}
+
+body { background: #ffffff; font-feature-settings: "kern", "liga"; }
+
+::selection { background: var(--coral); color: #fff; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+html { scrollbar-color: var(--petroleo-gris) var(--velo); }
+
+/* Barra de navegación ---------------------------------------------------- */
+.navbar {
+  background: var(--noche) !important;
+  box-shadow: none;
+  border-bottom: 0;
+}
+.navbar-brand img { max-height: 30px; }
+.navbar-title { font-weight: 500; font-size: .95rem; color: #c3d8e2 !important; letter-spacing: .01em; }
+.navbar .nav-link { font-size: .92rem; font-weight: 600; color: #fff !important; opacity: .86; }
+.navbar .nav-link:hover { opacity: 1; }
+.navbar .nav-link.active { opacity: 1; box-shadow: inset 0 -3px 0 var(--coral); }
+
+/* Apertura de sección (banner de título de Quarto) ------------------------
+   Composición del impreso: campo petróleo a la izquierda con el
+   titular, fotografía a la derecha, trama de puntos blancos y bajada en
+   barras coral. */
+.quarto-title-banner {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--noche) !important;
+  background-size: 62% auto !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  min-height: clamp(420px, 64vh, 640px);
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.quarto-title-banner::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--noche) 0%, var(--noche) 38%, rgba(20,63,89,.82) 50%, rgba(20,63,89,0) 72%);
+}
+.quarto-title-banner::after {
+  content: "";
+  position: absolute; z-index: -1;
+  right: 4%; top: 9%;
+  width: 150px; height: 190px;
+  background-image: radial-gradient(circle, rgba(255,255,255,.95) 2.6px, transparent 3px);
+  background-size: 30px 30px;
+  opacity: .9;
+}
+.quarto-title-banner .quarto-title {
+  padding: 3.2rem 0 3rem;
+  max-width: 44rem;
+}
+.quarto-title-banner h1.title {
+  font-family: "Asap", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  color: #fff;
+  font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+.quarto-title-banner h1.title em {
+  display: block;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -.015em;
+}
+.quarto-title-banner .subtitle {
+  display: inline;
+  font-family: "Asap", sans-serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.08rem, 1.7vw, 1.42rem);
+  line-height: 1.62;
+  color: #fff;
+  padding: .06em .32em .1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-image: linear-gradient(var(--coral), var(--coral));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: barrido .95s cubic-bezier(.16, 1, .3, 1) .2s both;
+}
+@keyframes barrido { from { background-size: 0% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .quarto-title-banner .subtitle, .portada-titulo .fuerte { animation: none; }
+}
+.quarto-title-meta, .quarto-title-banner .description { display: none; }
+
+/* Cabecera corrida del impreso, bajo cada apertura */
+#title-block-header::after {
+  content: "BARÓMETRO REGIONAL MAGALLANES 2024";
+  grid-column: body-content-start / body-content-end;
+  display: block;
+  margin: 1.1rem 0 .4rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--petroleo-gris);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: .02em;
+  color: var(--petroleo-gris);
+}
+body:has(.portada) #title-block-header { display: none; }
+
+/* Encabezados ------------------------------------------------------------- */
+main h2 {
+  font-size: 1.62rem;
+  font-weight: 800;
+  color: var(--petroleo);
+  margin-top: 3.6rem;
+  margin-bottom: .2rem;
+  border: 0;
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+main h3 {
+  font-size: 1.26rem;
+  font-weight: 700;
+  color: var(--noche);
+  margin-top: 2.9rem;
+  margin-bottom: .55rem;
+  text-wrap: balance;
+}
+main h2 + h3 { margin-top: 1.3rem; }
+main p { max-width: 70ch; }
+@media (min-width: 768px) {
+  main section > p, .presentacion-texto p { text-align: justify; hyphens: auto; }
+}
+
+/* Índice lateral --------------------------------------------------------- */
+#toc-title {
+  font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0;
+  font-size: .82rem; color: var(--petroleo-gris);
+}
+.sidebar nav[role="doc-toc"] { font-size: .9rem; }
+.sidebar nav[role="doc-toc"] > ul > li > a { font-weight: 700; color: var(--noche); }
+.sidebar nav[role="doc-toc"] ul ul > li > a { color: var(--tinta-2); }
+.sidebar nav[role="doc-toc"] ul > li > a.active {
+  color: var(--coral) !important;
+  border-left-color: var(--coral) !important;
+}
+
+/* Figura de pregunta: como las figuras del impreso, sin tarjeta -------------- */
+.q-bloque {
+  position: relative;
+  border-top: 2px solid var(--noche);
+  padding: .85rem 0 0;
+  margin: .4rem 0 1.3rem;
+}
+.q-texto {
+  color: var(--petroleo-gris);
+  font-size: .95rem;
+  font-style: italic;
+  line-height: 1.45;
+  margin: 0 0 .9rem;
+}
+.q-texto b { font-style: normal; color: var(--noche); }
+.q-tabs {
+  display: flex; flex-wrap: wrap; gap: .2rem 1.5rem;
+  margin: 0 0 1.1rem;
+  border-bottom: 1px solid var(--filete);
+}
+.q-tab {
+  appearance: none; background: none; border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  padding: .4rem 0 .45rem;
+  font: inherit; font-size: .76rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tinta-3); cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.q-tab:hover { color: var(--noche); border-bottom-color: var(--filete); }
+.q-tab.activo { color: var(--noche); border-bottom-color: var(--coral); }
+
+.q-paneles { position: relative; }
+/* Los paneles ocultos conservan su ancho para que echarts dimensione bien,
+   pero no su alto: si sobresalen del activo, el contenedor de la celda de
+   Quarto (overflow auto) envuelve el gráfico en una ventana con scroll */
+.q-panel { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden;
+  visibility: hidden; pointer-events: none; }
+.q-panel.activo { position: relative; height: auto; overflow: visible;
+  visibility: visible; pointer-events: auto; }
+.cell-output-display:has(> .q-bloque) { overflow: visible; }
+
+.q-nota { font-size: .86rem; color: var(--tinta-2); margin: 0 0 .5rem; }
+.q-pie {
+  display: flex; flex-wrap: wrap; gap: .3rem 1.4rem;
+  font-size: 13.5px; color: var(--tinta-3);
+  margin-top: .5rem; padding-top: .5rem;
+  border-top: 1px solid var(--filete);
+}
+.q-pie b { color: var(--tinta); }
+.q-sig::before {
+  content: ""; display: inline-block; width: .55rem; height: .55rem;
+  border-radius: 50%; margin-right: .4rem; vertical-align: .04rem;
+}
+.q-sig.si::before { background: var(--coral); }
+.q-sig.no::before { background: #cfccd8; }
+/* Tabla desplegable bajo el gráfico: la tabla «por grupo» del informe ------- */
+.q-tabla { margin-top: .55rem; }
+.q-tabla > summary {
+  display: inline-flex; align-items: center; gap: .45rem;
+  list-style: none; cursor: pointer;
+  padding: .3rem 0;
+  font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--petroleo);
+}
+.q-tabla > summary::-webkit-details-marker { display: none; }
+.q-tabla > summary::before {
+  content: ""; width: .42rem; height: .42rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s;
+}
+.q-tabla > summary:hover { color: var(--noche); }
+.q-tabla[open] > summary::before { transform: rotate(45deg); margin-top: -.2rem; }
+.q-tabla-ocultar, .q-tabla[open] .q-tabla-ver { display: none; }
+.q-tabla[open] .q-tabla-ocultar { display: inline; }
+
+.q-tabla-etiqueta {
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tinta-3); margin: .45rem 0 .3rem;
+}
+/* width 0 + min-width 100%: la tabla no ensancha la columna de la grilla
+   (en celular se desplaza dentro de su caja, no la página entera) */
+.q-tabla-scroll { overflow-x: auto; width: 0; min-width: 100%; }
+.q-tabla-nota { font-size: 13px; color: var(--tinta-2); margin: .4rem 0 0; }
+
+.tabla-cruce {
+  width: 100%; border-collapse: collapse;
+  font-size: 13.5px; line-height: 1.3; font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+}
+.tabla-cruce { margin-bottom: 0; }
+/* Sin cruces (Participantes): solo Total, angosta como la tabla de entrevistas */
+.tabla-cruce.tc-simple { max-width: 26rem; }
+/* Quarto agrega las clases de tabla de Bootstrap (franjas, bordes): se anulan */
+.tabla-cruce th, .tabla-cruce td {
+  padding: .3rem .4rem; border-bottom: 1px solid var(--filete);
+  font-weight: 400; vertical-align: bottom;
+  background-color: transparent; box-shadow: none !important;
+}
+.tabla-cruce td { text-align: right; white-space: nowrap; }
+.tabla-cruce thead th { color: var(--noche); font-weight: 700; text-align: right; white-space: nowrap; }
+.tabla-cruce thead tr:last-child th, .tabla-cruce thead .tc-total {
+  border-bottom: 1.5px solid var(--noche);
+}
+.tabla-cruce thead td { border-bottom: 1.5px solid var(--noche); }
+.tabla-cruce .tc-cruce {
+  text-align: center; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tinta-3); padding-bottom: .2rem;
+}
+.tabla-cruce .tc-inicio, .tabla-cruce .tc-cruce { border-left: 1px solid var(--filete); }
+.tabla-cruce .tc-total { font-weight: 700; color: var(--noche); }
+.tabla-cruce tbody th { text-align: left; min-width: 11rem; }
+.tabla-cruce tbody tr { background: transparent !important; }
+.tabla-cruce tbody tr:hover { background: var(--velo) !important; }
+.tabla-cruce .tc-ns th, .tabla-cruce .tc-ns td { font-style: italic; color: var(--tinta-3); }
+/* En pantallas angostas la tabla se desplaza con la primera columna fija */
+.tabla-cruce tbody th, .tabla-cruce thead td:first-child {
+  position: sticky; left: 0; background: #ffffff; z-index: 1;
+}
+.tabla-cruce tbody tr:hover th { background: var(--velo); }
+@media (max-width: 559.98px) {
+  .tabla-cruce { font-size: 12.5px; }
+  .tabla-cruce tbody th { min-width: 8.5rem; max-width: 10rem; }
+}
+
+/* Portada ---------------------------------------------------- */
+.portada {
+  position: relative;
+  isolation: isolate;
+  min-height: min(92vh, 860px);
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  background-color: var(--noche);
+  background-position: center 38%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+  overflow: hidden;
+}
+.portada::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(20,63,89,.05) 30%, rgba(20,63,89,.62) 66%, rgba(20,63,89,.92) 100%);
+}
+.portada-franja {
+  grid-column: 1;
+  background: var(--agua);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 2.2rem 0;
+  font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #0e1021;
+}
+.portada-trama {
+  position: absolute; right: 6%; top: 10%; width: 180px; height: 150px; z-index: -1;
+  background-image: radial-gradient(circle, rgba(255,255,255,.95) 2.6px, transparent 3px);
+  background-size: 30px 30px;
+}
+.portada-trama::after {
+  content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
+  background: var(--agua); right: -150px; top: -95px;
+}
+.portada-cuerpo {
+  grid-column: 2;
+  align-self: end;
+  padding: 0 clamp(1.4rem, 6vw, 6rem) 3rem clamp(1.4rem, 7vw, 7rem);
+  max-width: 68rem;
+}
+.portada-titulo {
+  color: #fff;
+  font-family: "Asap", sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 6.6vw, 5.6rem);
+  line-height: .98;
+  letter-spacing: -.01em;
+  margin: 0 0 1.6rem;
+}
+.portada-titulo span { display: block; }
+.portada-titulo .ligero { font-weight: 300; }
+.portada-titulo .fuerte { font-weight: 800; }
+
+.portada-temas {
+  font-size: clamp(.88rem, 1.3vw, 1.02rem);
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  line-height: 1.7;
+  max-width: 40rem;
+  margin-bottom: 2.2rem;
+}
+.portada-temas a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); }
+.portada-temas a:hover { border-bottom-color: var(--coral); color: #fff; }
+.portada-temas .sep { color: var(--agua); font-weight: 400; }
+/* Llamadas a la acción: informe (coral) y base de datos (filete blanco) */
+.portada-acciones {
+  display: flex; flex-wrap: wrap; gap: .9rem;
+  margin: -.6rem 0 2.4rem;
+}
+.portada-accion {
+  display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center;
+  padding: .8rem 1.25rem .8rem 1rem;
+  border: 2px solid #fff; color: #fff; text-decoration: none;
+  background: rgba(20,63,89,.35);
+  transition: background-color .15s, border-color .15s;
+}
+.portada-accion::before {
+  content: "→"; grid-row: span 2;
+  font-size: 1.35rem; font-weight: 700; line-height: 1;
+}
+.portada-accion.principal { background: #c94a3c; border-color: #c94a3c; }
+.portada-accion.principal::before { content: "↗"; }
+.portada-accion:hover { color: #fff; background: rgba(255,255,255,.14); }
+.portada-accion.principal:hover { background: #b8402f; border-color: #b8402f; }
+.portada-accion:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.accion-titulo {
+  font-size: .95rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  line-height: 1.25;
+}
+.accion-detalle { font-size: .82rem; color: rgba(255,255,255,.82); line-height: 1.3; }
+@media (max-width: 559.98px) {
+  .portada-acciones { flex-direction: column; align-items: stretch; }
+}
+
+.portada-pie { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.portada-pie img { height: 46px; width: auto; }
+.portada-pie p { margin: 0; font-size: .9rem; color: #e4eef3; max-width: 30rem; }
+
+/* Presentación: rótulo vertical coral como en el impreso ---------------------- */
+.presentacion {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  gap: 1.6rem;
+  margin: 4rem 0 3.6rem;
+}
+.presentacion-rotulo {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: "Asap", sans-serif; font-weight: 300; font-style: italic;
+  font-size: 3.1rem; line-height: 1; color: var(--coral);
+  margin: 0; justify-self: center; align-self: start;
+}
+.presentacion-texto p { max-width: 62ch; }
+.presentacion-texto p:first-child { font-size: 1.14rem; color: var(--noche); }
+
+/* Índice de resultados clave: página de índice del impreso ----------------------- */
+.indice {
+  background: var(--noche);
+  color: #fff;
+  padding: 4.2rem 0 4.6rem;
+}
+.indice-marco {
+  max-width: 76rem; margin: 0 auto;
+  padding: 0 clamp(1.2rem, 5vw, 4rem);
+  display: grid; grid-template-columns: minmax(10rem, 18rem) 1fr; gap: 3rem;
+}
+.indice-rotulo {
+  font-family: "Asap", sans-serif; font-weight: 300; text-transform: uppercase;
+  font-size: clamp(4.2rem, 9vw, 7.4rem); line-height: .86; letter-spacing: -.02em;
+  color: #fff; margin: 0; position: sticky; top: 5rem; align-self: start;
+}
+.indice-rotulo span:not(.visually-hidden) { display: block; }
+.indice-grupo + .indice-grupo { margin-top: 2.6rem; }
+.indice-grupo h3 {
+  font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  margin: 0 0 .2rem; padding-bottom: .5rem;
+  border-bottom: 1px solid rgba(255,255,255,.55);
+}
+.indice-grupo h3 a { color: #a5e3d0; text-decoration: none; }
+.indice-grupo h3 a:hover { color: #fff; }
+.indice-grupo ol { list-style: none; margin: 0; padding: 0; }
+.indice-grupo li { border-bottom: 1px solid rgba(255,255,255,.18); }
+.indice-fila {
+  display: grid; grid-template-columns: 8.4rem 1fr; gap: 1.2rem; align-items: baseline;
+  padding: .95rem 0 1rem;
+  color: #fff; text-decoration: none;
+  transition: background-color .2s;
+}
+.indice-fila:hover { color: #fff; background: rgba(147,191,206,.14); }
+.indice-cifra {
+  font-family: "Asap", sans-serif; font-weight: 800; font-style: italic;
+  font-size: 2.15rem; line-height: 1; color: #a5e3d0;
+  font-variant-numeric: tabular-nums;
+}
+.indice-texto { font-size: 1.04rem; line-height: 1.45; color: #e4eef3; }
+.indice-texto b { color: #fff; }
+
+/* Metodología ----------------------------------------------------------------- */
+.ficha {
+  display: grid; grid-template-columns: max-content 1fr; gap: 0;
+  margin: 1rem 0 2rem; font-size: .96rem;
+  border-top: 2px solid var(--noche);
+}
+.ficha dt, .ficha dd { padding: .6rem 0; border-bottom: 1px solid var(--filete); margin: 0; }
+.ficha dt { font-weight: 700; color: var(--petroleo); padding-right: 1.6rem; }
+
+/* Datos: lista de descargas (filetes, sin tarjetas) -------------------------- */
+.descargas-grupo {
+  margin: 2.2rem 0 .55rem; font-size: .76rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-3);
+}
+.descargas { list-style: none; margin: 0 0 1.4rem; padding: 0; border-top: 2px solid var(--noche); }
+.descarga {
+  display: grid; grid-template-columns: 5.6rem 1fr auto; gap: 0 1.4rem;
+  align-items: center; padding: .95rem 0; border-bottom: 1px solid var(--filete);
+}
+.descarga-formato {
+  font-family: "Asap", sans-serif; font-style: italic; font-weight: 800;
+  font-size: 1.45rem; line-height: 1; color: var(--noche);
+}
+.descarga-titulo { display: block; font-weight: 700; color: var(--noche); text-decoration: none; }
+.descarga-titulo:hover { color: var(--petroleo); }
+.descarga-detalle { display: block; font-size: .9rem; line-height: 1.45; color: var(--tinta-2); margin-top: .1rem; }
+.descarga-enlace {
+  font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--noche); text-decoration: none; white-space: nowrap;
+  padding: .3rem 0 .35rem; border-bottom: 3px solid var(--coral);
+}
+.descarga-enlace:hover { color: var(--coral); }
+.descarga-peso { font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--tinta-3); margin-left: .35em; }
+
+/* Pestañas de código: subrayadas, como las de las figuras */
+.panel-tabset .nav-tabs { border-bottom: 1px solid var(--filete); gap: 1.5rem; }
+.panel-tabset .nav-tabs .nav-link {
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+  padding: .4rem 0 .45rem; font-size: .76rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--tinta-3);
+}
+.panel-tabset .nav-tabs .nav-link:hover { color: var(--noche); border-bottom-color: var(--filete); }
+.panel-tabset .nav-tabs .nav-link.active { color: var(--noche); border-bottom-color: var(--coral); }
+.panel-tabset .tab-content { border: 0; padding: .8rem 0 0; }
+
+/* Pie de página ------------------------------------------------------------------ */
+.nav-footer { font-size: .84rem; }
+.nav-footer, .nav-footer a { color: #c3d8e2 !important; }
+
+/* La portada arranca pegada a la barra de navegación */
+body:has(.portada) #quarto-document-content { padding-top: 0 !important; margin-top: 0; }
+body:has(.portada) #quarto-content { margin-top: 0; padding-top: 0; }
+
+/* Título corto en la barra bajo el punto de quiebre lg */
+@media (max-width: 991.98px) {
+  .navbar-title { font-size: 0 !important; }
+  .navbar-title::after { content: "Barómetro Regional 2024"; font-size: .95rem; }
+}
+@media (max-width: 419.98px) {
+  .navbar-title { display: none !important; }
+}
+.ec-wrap { width: 100%; }
+
+/* Responsivo --------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .quarto-title-banner {
+    background-size: cover !important;
+    background-position: center !important;
+    min-height: 420px;
+  }
+  .quarto-title-banner::before {
+    background: linear-gradient(180deg, rgba(20,63,89,.15) 0%, rgba(20,63,89,.7) 48%, var(--noche) 88%);
+  }
+  .quarto-title-banner::after { width: 90px; height: 120px; top: 1.2rem; right: 2.6rem; }
+  .quarto-title-banner .quarto-title { padding: 6rem 0 2.2rem; }
+}
+@media (max-width: 767.98px) {
+  .portada { grid-template-columns: 34px 1fr; min-height: min(88vh, 720px); }
+  .portada-franja { font-size: .66rem; padding: 1.2rem 0; }
+  .portada-trama { width: 120px; height: 90px; right: 1rem; top: 1.4rem; }
+  .portada-trama::after { width: 90px; height: 90px; right: -70px; top: -70px; }
+  .presentacion { grid-template-columns: 2.6rem 1fr; gap: .9rem; }
+  .presentacion-rotulo { font-size: 2.2rem; }
+  .indice-marco { grid-template-columns: 1fr; gap: 1.6rem; }
+  .indice-rotulo { position: static; font-size: 4rem; }
+  .indice-rotulo { font-size: 3.4rem; }
+  .indice-fila { grid-template-columns: 1fr; gap: .25rem; }
+  .indice-cifra { font-size: 1.9rem; }
+  .ficha { grid-template-columns: 1fr; }
+  .ficha dt { border-bottom: 0; padding-bottom: 0; }
+}
+@media (max-width: 559.98px) {
+  .descarga { grid-template-columns: 1fr; gap: .35rem; }
+  .descarga-enlace { justify-self: start; margin-top: .25rem; }
+}
+
+/* Entrevistas por grupo (Participantes): única mención del n en el sitio */
+.tabla-n { width: 100%; max-width: 26rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabla-n th, .tabla-n td { padding: .32rem .2rem; border-bottom: 1px solid var(--filete); font-weight: 400; }
+.tabla-n thead th { font-weight: 700; color: var(--noche); border-bottom: 1.5px solid var(--noche); }
+.tabla-n td { text-align: right; }
+.tabla-n tbody th { text-align: left; }
+.tabla-n-cruce { display: block; margin-top: .5rem; font-size: .72rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--tinta3, #625f70); }
+.tabla-n td { vertical-align: bottom; }
+.tabla-n tbody tr { background: transparent !important; }
+.indice-modulos { list-style: none; padding-left: 0; margin: 0; }
+
+/* Ajustes propios del Barómetro =================================================== */
+
+/* Apertura: la foto ocupa todo el ancho, con el crédito y las coordenadas del
+   lugar; el campo petróleo de la izquierda sostiene el titular */
+.quarto-title-banner { background-size: cover !important; background-position: center !important;
+  min-height: clamp(400px, 56vh, 560px); }
+.quarto-title-banner::before {
+  background: linear-gradient(90deg, var(--noche) 0%, rgba(20,63,89,.96) 34%, rgba(20,63,89,.72) 54%, rgba(20,63,89,0) 78%); }
+.quarto-title-banner::after { display: none; }
+.quarto-title-banner h1.title { font-weight: 300; }
+.quarto-title-banner h1.title em { font-style: normal; font-weight: 700; }
+.quarto-title-banner .quarto-title { max-width: 36rem; padding-bottom: 3.6rem; }
+.quarto-title-banner .quarto-title::before { content: ""; display: block; width: 52px; height: 4px;
+  background: var(--coral); margin-bottom: 1.1rem; }
+.quarto-title-banner .subtitle { display: block; padding: 0; background: none; animation: none;
+  font-style: normal; font-weight: 400; font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.5; color: #e4eef3; }
+.credito-foto { font-size: .8rem; color: var(--tinta-2); margin: .6rem 0; }
+.quarto-title-banner .credito-foto {
+  position: absolute; grid-column: auto !important; right: 0; bottom: 0; margin: 0; max-width: none;
+  padding: .42rem .9rem; background: rgba(14,16,33,.78); color: #fff; line-height: 1.4; }
+.credito-foto span, .credito-foto b { margin-right: .55em; }
+.credito-foto .coord { white-space: nowrap; }
+.quarto-title-banner .credito-foto .coord { color: var(--agua-clara); font-weight: 600; }
+
+/* Resultados principales, como en las aperturas del impreso */
+.principales { margin: 1.6rem 0 3.4rem; }
+.cell:has(.tabla-n) { margin-bottom: 3.4rem; }
+.principales-rotulo { font-size: 1.3rem; font-weight: 600; color: var(--petroleo); margin: 0 0 .6rem; }
+.principales dl { margin: 0; border-top: 1px solid var(--filete); }
+.principal-fila { display: grid; grid-template-columns: 8.2rem 1fr; gap: 1.2rem; align-items: center;
+  padding: .85rem 0; border-bottom: 1px solid var(--filete); }
+.principal-fila dt { font-size: 2.2rem; line-height: 1; font-weight: 700; color: var(--petroleo); font-variant-numeric: tabular-nums; }
+.principal-fila dd { margin: 0; line-height: 1.45; }
+
+/* Portada: logo del Barómetro en círculo blanco */
+.portada { background-position: center 55%; }
+.portada::before { background: linear-gradient(180deg, rgba(20,63,89,.35) 0%, rgba(20,63,89,.05) 22%, rgba(20,63,89,.74) 50%, rgba(20,63,89,.96) 100%); }
+.portada-trama { right: auto; left: calc(64px + clamp(1.4rem, 7vw, 7rem)); top: 8%; }
+.portada-trama::after { display: none; }
+.portada-logo { position: absolute; right: 5%; top: 7%; width: clamp(150px, 17vw, 240px); aspect-ratio: 1;
+  border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.portada-logo img { width: 76%; height: auto; }
+
+/* Presentación e índice: rótulos horizontales en Asap, como en el informe */
+.presentacion-rotulo { font-style: normal; font-weight: 300; color: var(--petroleo); }
+.presentacion-texto h3 { margin-top: 1.9rem; color: var(--petroleo); }
+.indice { background: var(--petroleo); }
+.indice-rotulo { text-transform: none; font-weight: 700; font-size: 2.6rem; line-height: 1.1; letter-spacing: 0; }
+.indice-rotulo::before { content: ""; display: block; width: 52px; height: 4px; background: var(--coral); margin-bottom: .8rem; }
+.indice-modulos li { border-bottom: 1px solid #6990a7; }
+.indice-fila { grid-template-columns: 4.4rem 1fr; }
+.indice-cifra { font-style: normal; font-weight: 700; }
+
+main p a, .ficha a { color: var(--petroleo); }
+.navbar .nav-link { font-size: .88rem; }
+@media (min-width: 1200px) { .navbar-title { font-size: .9rem; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { .navbar-title { display: none !important; } }
+@media (max-width: 991.98px) {
+  .quarto-title-banner::before { background: linear-gradient(180deg, rgba(20,63,89,.1) 0%, rgba(20,63,89,.72) 46%, var(--noche) 82%); }
+  .quarto-title-banner .quarto-title { padding-bottom: 4.2rem; }
+}
+@media (max-width: 767.98px) {
+  .portada-trama { display: none; }
+  .portada-logo { width: 112px; right: 1.1rem; top: 1.2rem; }
+  .portada-cuerpo { padding-top: 9.6rem; }
+  .principal-fila { grid-template-columns: 6rem 1fr; gap: .9rem; }
+  .principal-fila dt { font-size: 1.75rem; }
+  .indice-fila { grid-template-columns: 3.2rem 1fr; gap: .6rem; }
+  .quarto-title-banner .credito-foto { left: 0; font-size: .7rem; }
+}

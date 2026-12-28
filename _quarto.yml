@@ -1,0 +1,82 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - perfil.qmd
+    - identidad.qmd
+    - evaluacion.qmd
+    - participacion.qmd
+    - desarrollo.qmd
+    - descentralizacion.qmd
+    - cuidados.qmd
+    - metodologia.qmd
+  resources:
+    - img/
+    - descargas/
+
+lang: es
+
+website:
+  title: "Barómetro Regional Magallanes 2024"
+  site-url: "https://uer-umag.github.io/barometro-magallanes-2024/"
+  repo-url: "https://github.com/uer-umag/barometro-magallanes-2024"
+  description: "Resultados del Barómetro Regional Magallanes 2024. Unidad de Estudios Regionales, Universidad de Magallanes."
+  favicon: img/favicon.png
+  open-graph:
+    image: img/fotos/portada.jpg
+    locale: es_CL
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    logo: img/logo_uer_blanco.png
+    logo-alt: "Unidad de Estudios Regionales — UMAG"
+    title: "Barómetro Regional 2024"
+    background: "#143f59"
+    foreground: "#ffffff"
+    collapse-below: xl
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Participantes"
+        href: perfil.qmd
+      - text: "Identidad"
+        href: identidad.qmd
+      - text: "Evaluación"
+        href: evaluacion.qmd
+      - text: "Participación"
+        href: participacion.qmd
+      - text: "Desarrollo"
+        href: desarrollo.qmd
+      - text: "Descentralización"
+        href: descentralizacion.qmd
+      - text: "Cuidados"
+        href: cuidados.qmd
+      - text: "Metodología"
+        href: metodologia.qmd
+  page-footer:
+    left: |
+      Barómetro Regional Magallanes 2024
+    right: |
+      Unidad de Estudios Regionales · Universidad de Magallanes
+
+format:
+  html:
+    theme: [cosmo, estilos.scss]
+    toc: true
+    toc-location: left
+    toc-title: "En esta sección"
+    toc-depth: 3
+    smooth-scroll: true
+    anchor-sections: true
+    link-external-newwindow: true
+    include-after-body: js/tabs.html
+    grid:
+      sidebar-width: 250px
+      body-width: 880px
+      margin-width: 200px
+
+execute:
+  echo: false
+  warning: false
+  message: false

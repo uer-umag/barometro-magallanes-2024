@@ -1,0 +1,81 @@
+---
+title: "Evaluación *de la región*"
+pagetitle: "Evaluación de la región · Barómetro Regional Magallanes 2024"
+subtitle: "Cómo ven las personas el momento actual de Magallanes, qué problemas consideran más urgentes y qué nota ponen a sus servicios y oportunidades"
+description: "Cómo ven las personas el momento actual de Magallanes, qué problemas consideran más urgentes y qué nota ponen a sus servicios y oportunidades. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/evaluacion.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Parroquia María Auxiliadora, Puerto Natales", "51° 43′ 37″ S · 72° 30′ 19″ O")
+```
+
+```{r}
+principales(
+  c(P("B1", "Progresando"),
+    paste0("cree que la región está progresando; ", P("B1", "Estancada"), " la ve estancada.")),
+  c(P(tema("Salud"), "Sí"),
+    "menciona la salud entre los dos problemas más urgentes de la región, más que cualquier otro tema."),
+  c(M("B3_3"),
+    "es la nota promedio del acceso a la vivienda, la más baja de todas las materias evaluadas de 1 a 7.")
+)
+```
+
+## Situación actual
+
+### Percepción de progreso {#b1}
+
+```{r}
+bloque("B1", "¿Usted cree que en el momento actual la región de Magallanes está…?",
+  orden = "escala", n_neg = 1, neutral = "Estancada")
+```
+
+La opinión está dividida entre quienes ven una región que progresa (`r P("B1", "Progresando")`) y quienes la ven estancada (`r P("B1", "Estancada")`); solo `r P("B1", "En decadencia")` habla de decadencia. Las personas menores de 45 años son más optimistas: cerca de la mitad percibe progreso, frente a `r P("B1", "Progresando", "edad", "45-59")` en el tramo de 45 a 59 años. Entre las personas de 60 años o más, `r P("B1", "En decadencia", "edad", "60+")` considera que la región está en decadencia.
+
+## Problemas más urgentes
+
+### El problema más urgente de la región {#problema}
+
+```{r}
+bloque("problema", "De acuerdo con lo que usted sabe o lo que ha visto en la región de Magallanes, ¿cuál es el problema más urgente o importante que las autoridades deberían dedicar mayor esfuerzo en solucionar? Pregunta abierta, primera mención, codificada en macrocategorías.")
+```
+
+Un tercio de las personas (`r P("problema", "Bienestar (salud, vivienda, educación)")`) menciona en primer lugar un problema de bienestar, categoría que reúne salud, vivienda y educación, y una cuarta parte (`r P("problema", "Infraestructura y movilidad")`) uno de infraestructura y movilidad. Seguridad y situación económica tienen un peso similar. Las mujeres mencionan más el bienestar (`r P("problema", "Bienestar (salud, vivienda, educación)", "sexo", "Mujer")`) y los hombres la infraestructura (`r P("problema", "Infraestructura y movilidad", "sexo", "Hombre")`). La seguridad preocupa más en la provincia de Magallanes (`r P("problema", "Seguridad", "territorio", RM)`) que en el resto de la región (`r P("problema", "Seguridad", "territorio", RR)`).
+
+### Problemas urgentes, por tema {#temas}
+
+```{r}
+multiple("temas", TEMAS,
+  "¿Cuál es el problema más urgente? ¿Y el segundo problema más importante? Preguntas abiertas, codificadas por tema.",
+  nota = "Porcentaje de personas que menciona cada tema en primer o segundo lugar. Se muestran los 10 temas más mencionados.", top = 10)
+```
+
+Al sumar la primera y la segunda mención, la salud es el tema más nombrado (`r P(tema("Salud"), "Sí")`), seguida de la calidad de las calles y el alumbrado (`r P(tema("Calidad de las calles y alumbrado"), "Sí")`) y la conectividad (`r P(tema("Conectividad"), "Sí")`). La salud aparece con más fuerza entre las mujeres (`r P(tema("Salud"), "Sí", "sexo", "Mujer")`), en el grupo D-E (`r P(tema("Salud"), "Sí", "gse", "D-E")`) y fuera de la provincia de Magallanes (`r P(tema("Salud"), "Sí", "territorio", RR)`); la conectividad, en el grupo ABC1 (`r P(tema("Conectividad"), "Sí", "gse", "ABC1")`).
+
+## Notas a la región
+
+### Servicios y entorno {#b3}
+
+```{r}
+notas("B3",
+  c(B3_1 = "Acceso a salud de calidad", B3_2 = "Acceso a educación de calidad",
+    B3_3 = "Acceso a la vivienda", B3_4 = "Acceso al agua potable", B3_5 = "Transporte público",
+    B3_6 = "Seguridad ciudadana", B3_7 = "Acceso a un medioambiente limpio"),
+  "Utilizando una escala como en el colegio, de 1 a 7, siendo 1 «pésimo» y 7 «excelente», ¿qué nota le pondría usted a la Región de Magallanes en las siguientes materias?")
+```
+
+El acceso al agua potable (nota `r M("B3_4")`) y a un medioambiente limpio (`r M("B3_7")`) son los aspectos mejor evaluados. En el otro extremo están el acceso a la vivienda (`r M("B3_3")`) y a una salud de calidad (`r M("B3_1")`), con cerca de un tercio de notas entre 1 y 3. El territorio marca diferencias en dos sentidos: fuera de la provincia de Magallanes son más bajas las notas al agua potable (`r M("B3_4", "territorio", RR)` frente a `r M("B3_4", "territorio", RM)`) y a la salud (`r M("B3_1", "territorio", RR)` frente a `r M("B3_1", "territorio", RM)`), y más alta la nota a la seguridad ciudadana (`r M("B3_6", "territorio", RR)` frente a `r M("B3_6", "territorio", RM)`).
+
+### Oportunidades {#b4}
+
+```{r}
+stopifnot(M("B4_1", "gse", "ABC1") == M("B4_3", "gse", "ABC1"))
+notas("B4",
+  c(B4_1 = "Oportunidades de trabajo", B4_2 = "Oportunidades de recreación y cultura",
+    B4_3 = "Posibilidad de tener un buen sueldo", B4_4 = "Posibilidad de consumir o comprar cosas",
+    B4_5 = "Participación ciudadana"),
+  "Utilizando la misma escala de notas de 1 a 7, donde 1 es «pésimo» y 7 «excelente», ¿qué nota le pondría usted a la Región de Magallanes en las siguientes materias?")
+```
+
+Las cinco materias reciben notas muy parecidas, entre `r M("B4_2")` para las oportunidades de recreación y cultura y `r M("B4_4")` para la posibilidad de consumir. El grupo D-E evalúa más bajo las oportunidades de trabajo (`r M("B4_1", "gse", "D-E")`) y la posibilidad de tener un buen sueldo (`r M("B4_3", "gse", "D-E")`) que el ABC1 (`r M("B4_1", "gse", "ABC1")` en ambas).

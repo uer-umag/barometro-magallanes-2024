@@ -1,0 +1,57 @@
+---
+title: "Trabajo, familia *y cuidados*"
+pagetitle: "Trabajo, familia y cuidados · Barómetro Regional Magallanes 2024"
+subtitle: "Cuánto interfiere el trabajo en la vida familiar y quién debería hacerse cargo del cuidado de las personas"
+description: "Cuánto interfiere el trabajo en la vida familiar y quién debería hacerse cargo del cuidado de las personas. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/cuidados.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Mirador Cerro de la Cruz, Punta Arenas", "53° 09′ 36″ S · 70° 54′ 57″ O")
+```
+
+```{r}
+principales(
+  c(P("I2", c("Siempre", "A menudo")),
+    "siente que las exigencias de su trabajo interfieren siempre o a menudo con su vida familiar."),
+  c(P("I3", "Los miembros de la familia"),
+    "cree que el apoyo a las personas adultas mayores debe brindarlo principalmente la familia."),
+  c(P("I4_3", IGUAL),
+    "cree que el Estado y las familias deben hacerse cargo por igual del cuidado de las personas en situación de discapacidad.")
+)
+```
+
+## Trabajo y vida familiar
+
+### Interferencia del trabajo en la vida familiar {#i2}
+
+```{r}
+bloque("I2", "Respecto a su trabajo y su vida familiar, ¿con qué frecuencia usted siente que las exigencias de su trabajo interfieren con su vida familiar?",
+  orden = "fijo", n_neg = 2, neutral = "Algunas veces",
+  nota = "La pregunta se aplicó a todas las personas encuestadas, trabajen o no.")
+```
+
+Una de cada cuatro personas (`r P("I2", c("Siempre", "A menudo"))`) siente que las exigencias de su trabajo interfieren siempre o a menudo con su vida familiar. La proporción es mayor entre quienes tienen 18 a 29 años (`r P("I2", c("Siempre", "A menudo"), "edad", "18-29")`) y 30 a 44 años (`r P("I2", c("Siempre", "A menudo"), "edad", "30-44")`), y en el grupo ABC1 (`r P("I2", c("Siempre", "A menudo"), "gse", "ABC1")`), que en el D-E (`r P("I2", c("Siempre", "A menudo"), "gse", "D-E")`).
+
+## Cuidados
+
+### Apoyo a personas adultas mayores {#i3}
+
+```{r}
+bloque("I3", "Algunas personas adultas mayores necesitan ayuda en su vida cotidiana para atender sus necesidades básicas, como alimentarse, bañarse, vestirse o moverse. ¿Usted cree que este apoyo debe brindarlo principalmente…?")
+```
+
+Casi la mitad (`r P("I3", "Los miembros de la familia")`) cree que el apoyo a las personas adultas mayores que necesitan ayuda en su vida cotidiana debe brindarlo principalmente la familia, y tres de cada diez (`r P("I3", "Residencias o Casas de reposo estatales")`) las residencias o casas de reposo estatales.
+
+### Responsabilidad del Estado y de las familias {#i4}
+
+```{r}
+bateria("I4",
+  c(I4_1 = "Menores de 4 años", I4_2 = "Personas adultas mayores en situación de dependencia",
+    I4_3 = "Personas en situación de discapacidad"),
+  setNames(c(VIOLETA, AGUA, GRIS_CAT), c("Principalmente el Estado", IGUAL, FAMILIAS)), IGUAL, IGUAL,
+  "En su opinión, ¿quién debería hacerse cargo —principalmente el Estado, solo las familias o tanto el Estado y las familias por igual— del cuidado de los siguientes grupos de personas?")
+```
+
+La responsabilidad compartida entre el Estado y las familias es la respuesta mayoritaria para los tres grupos consultados. Es más amplia para las personas en situación de discapacidad (`r P("I4_3", IGUAL)`) y las personas mayores en situación de dependencia (`r P("I4_2", IGUAL)`) que para los menores de 4 años (`r P("I4_1", IGUAL)`), cuyo cuidado `r P("I4_1", FAMILIAS)` asigna solo a las familias.

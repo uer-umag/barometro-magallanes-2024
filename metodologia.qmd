@@ -1,0 +1,46 @@
+---
+title: "Metodología"
+pagetitle: "Metodología · Barómetro Regional Magallanes 2024"
+subtitle: "Ficha técnica del estudio y criterios para calcular y leer los resultados de este sitio"
+description: "Ficha técnica del estudio y criterios para calcular y leer los resultados de este sitio. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/metodologia.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Capilla San Pedro Pescador, Puerto Toro", "55° 04′ 56″ S · 67° 04′ 31″ O")
+```
+
+## Ficha técnica
+
+```{r}
+tags$dl(class = "ficha",
+  tags$dt("Estudio"), tags$dd(paste0("Barómetro Regional 2024, Región de Magallanes y de la Antártica Chilena")),
+  tags$dt("Mandante"), tags$dd(paste0("Universidad de Magallanes, Unidad de Estudios Regionales (UER)")),
+  tags$dt("Ejecución del terreno"), tags$dd(paste0("Consultora EKHOS")),
+  tags$dt("Universo"), tags$dd(paste0("Personas de 18 años o más que residen en la Región de Magallanes y de la Antártica Chilena desde hace al menos un año (128.911 personas, Censo 2017)")),
+  tags$dt("Muestra"), tags$dd(paste0(num(N_TOTAL, 0), " entrevistas: ", n_pres, " presenciales (CAPI, en tablet) y ", n_tel, " telefónicas (CATI)")),
+  tags$dt("Trabajo de campo"), tags$dd(paste0("22 de agosto al 15 de septiembre de 2024")),
+  tags$dt("Cobertura"), tags$dd(paste0("Diez comunas: Punta Arenas, Laguna Blanca, Río Verde, San Gregorio, Cabo de Hornos, Porvenir, Primavera, Timaukel, Natales y Torres del Paine; zonas urbanas y rurales")),
+  tags$dt("Diseño muestral"), tags$dd(paste0("Muestreo por conglomerados con asignación no proporcional: provincia de Magallanes (", sum(br$territorio == RM), " entrevistas) y resto de la región (", sum(br$territorio == RR), " entrevistas; provincias de Última Esperanza, Tierra del Fuego y Antártica Chilena). En la modalidad telefónica, sorteo de personas por comuna a partir del padrón electoral; en la presencial urbana (Punta Arenas, Puerto Natales y Porvenir), sorteo de manzanas censales por distrito, con un máximo de encuestas por manzana; en la presencial rural, selección intencionada de localidades. El detalle se encuentra en el informe metodológico del estudio.")),
+  tags$dt("Ponderación"), tags$dd(paste0("Factor trivariado por sexo, tramo de edad y conglomerado, calculado con las proyecciones de población del INE. Ajusta el sexo y la edad dentro de cada conglomerado y conserva el peso de ambos en la muestra (", P("territorio", RM), " y ", P("territorio", RR), ")")),
+  tags$dt("Error muestral"), tags$dd(paste0("±", num(moe, 1), " puntos porcentuales para el total, con 95% de confianza y supuesto de varianza máxima")),
+  tags$dt("Cuestionario"), tags$dd(paste0("Diez módulos y 83 preguntas; duración media de 19 minutos en la modalidad presencial y 22 en la telefónica"))
+)
+```
+
+## Preguntas abiertas
+
+El problema más urgente de la región, el segundo problema más importante y el tipo de organización en que se participa se preguntaron de forma abierta. Las respuestas fueron registradas por los encuestadores y codificadas por EKHOS. Para los problemas de la región, este sitio usa los dos niveles del libro de códigos: las macrocategorías en la primera mención y los temas específicos en la suma de ambas menciones.
+
+## Contacto y créditos
+
+Unidad de Estudios Regionales (UER), Vicerrectoría de Vinculación con el Medio, Universidad de Magallanes.\
+[estudiosregionales.umag.cl](https://estudiosregionales.umag.cl/)\
+[estudios.regionales@umag.cl](mailto:estudios.regionales@umag.cl)
+
+Fotografías: Repositorio de Imágenes SERNATUR Magallanes. Portada: Punta Arenas. Coordenadas: colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+Procesamiento de datos en R (versión `r as.character(getRversion())`); sitio construido con Quarto y asistencia de modelos de IA (Anthropic Opus 5.6).
+
+Cita sugerida: *UER-UMAG (2024). Barómetro Regional Magallanes 2024. Informe general de resultados. Punta Arenas: Universidad de Magallanes.*

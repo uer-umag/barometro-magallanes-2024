@@ -1,0 +1,77 @@
+---
+title: "Quiénes *respondieron*"
+pagetitle: "Quiénes respondieron · Barómetro Regional Magallanes 2024"
+subtitle: "664 personas de 18 años o más, residentes en la Región de Magallanes y de la Antártica Chilena desde hace al menos un año"
+description: "664 personas de 18 años o más, residentes en la Región de Magallanes y de la Antártica Chilena desde hace al menos un año. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/perfil.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Avenida Manuel Señoret, Porvenir", "53° 17′ 53″ S · 70° 21′ 49″ O")
+```
+
+```{r}
+# La bajada del título lleva la muestra escrita a mano
+stopifnot(N_TOTAL == 664)
+```
+
+Los resultados han sido **ponderados** por sexo, edad y conglomerado (provincia de Magallanes y resto de la región), de modo que la muestra reproduce la composición por sexo y edad de la población de cada conglomerado. Como referencia, la tabla siguiente indica el número de entrevistas sin ponderar en cada grupo de análisis.
+
+```{r}
+tabla_n()
+```
+
+## Perfil demográfico
+
+### Sexo {#sexo}
+
+```{r}
+bloque("sexo", orden = "fijo", cruzar = FALSE)
+```
+
+### Edad {#edad}
+
+```{r}
+bloque("edad", orden = "fijo", cruzar = FALSE)
+```
+
+## Territorio
+
+En el análisis, *Territorio* compara la provincia de Magallanes (Punta Arenas, Laguna Blanca, Río Verde y San Gregorio) con el resto de la región (Natales, Torres del Paine, Porvenir, Primavera, Timaukel y Cabo de Hornos). El resto de la región tiene en la muestra un peso mayor que en la población, para poder analizarlo por separado: reúne `r P("territorio", RR)` de la muestra ponderada y `r pct(100 * POB_18[[RR]] / sum(POB_18))` de la población de 18 años o más. Los totales de este sitio conservan los pesos de la muestra; la pestaña *Territorio* de cada pregunta permite leer ambos conglomerados por separado.
+
+### Provincia {#provincia}
+
+```{r}
+bloque("provincia", orden = "fijo", cruzar = FALSE)
+```
+
+### Zona de residencia {#zona}
+
+```{r}
+bloque("zona", orden = "fijo", cruzar = FALSE)
+```
+
+## Nivel socioeconómico y educación
+
+### Grupo socioeconómico {#gse}
+
+```{r}
+bloque("gse", orden = "fijo", cruzar = FALSE)
+```
+
+El grupo socioeconómico (GSE) se calcula con la metodología AIM a partir de la educación y ocupación del jefe o jefa de hogar y del ingreso del hogar. Se agrupa en tres tramos: ABC1 (alto), C2-C3 (medio) y D-E (bajo).
+
+### Nivel educacional más alto alcanzado {#educacion}
+
+```{r}
+bloque("J1_1", orden = "fijo", cruzar = FALSE)
+```
+
+## Modalidad de aplicación
+
+```{r}
+bloque("modalidad", orden = "fijo", cruzar = FALSE)
+```
+
+La encuesta combinó entrevistas telefónicas y presenciales en el hogar.

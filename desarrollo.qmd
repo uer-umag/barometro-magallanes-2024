@@ -1,0 +1,73 @@
+---
+title: "Desarrollo *regional*"
+pagetitle: "Desarrollo regional · Barómetro Regional Magallanes 2024"
+subtitle: "Ventajas de Magallanes, aporte de las instituciones y expectativas sobre las oportunidades de trabajo en diez años más"
+description: "Ventajas de Magallanes, aporte de las instituciones y expectativas sobre las oportunidades de trabajo en diez años más. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/desarrollo.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Estancia San Gregorio", "52° 34′ 05″ S · 70° 04′ 27″ O")
+```
+
+```{r}
+principales(
+  c(P(vent("Sus riquezas naturales"), "Sí"),
+    "menciona las riquezas naturales entre las dos principales ventajas de Magallanes."),
+  c(P("F4_8", APORTA),
+    "reconoce el aporte de los medios de comunicación regionales al desarrollo de la región, el más alto entre las instituciones consultadas."),
+  c(P("I1_2", MAS),
+    "espera más oportunidades de trabajo en turismo en diez años más.")
+)
+```
+
+## Condiciones para el desarrollo
+
+### Ventajas de la región {#ventajas}
+
+```{r}
+multiple("ventajas", VENTAJAS,
+  "En su opinión, ¿cuál es la principal ventaja que tiene la Región de Magallanes para avanzar en el proceso de desarrollo regional? ¿Y cuál es la segunda ventaja más importante?",
+  nota = "Porcentaje de personas que menciona cada ventaja en primer o segundo lugar.")
+```
+
+Las riquezas naturales son la principal ventaja que las personas reconocen en la región (`r P(vent("Sus riquezas naturales"), "Sí")` las menciona en primer o segundo lugar), seguidas de la capacidad de trabajo de su gente (`r P(vent("La capacidad de trabajo de su gente"), "Sí")`) y del orden público y la seguridad (`r P(vent("El orden público y la seguridad"), "Sí")`). Las riquezas naturales son mucho más mencionadas en el grupo ABC1 (`r P(vent("Sus riquezas naturales"), "Sí", "gse", "ABC1")`) que en el D-E (`r P(vent("Sus riquezas naturales"), "Sí", "gse", "D-E")`), donde las menciones se reparten entre más alternativas.
+
+### Estrategia regional de desarrollo {#f3}
+
+```{r}
+bloque("F3", "De acuerdo con lo que usted sabe o conoce, ¿actualmente en la región existe una estrategia regional de desarrollo que oriente la toma de decisiones del Gobierno Regional?", orden = "fijo")
+```
+
+Un tercio de las personas (`r P("F3", "Sí")`) cree que existe una estrategia regional de desarrollo que oriente las decisiones del Gobierno Regional; `r P("F3", "No")` cree que no y `r P("F3", "NS/NR")` no sabe o no responde. La respuesta afirmativa sube a `r P("F3", "Sí", "gse", "ABC1")` en el grupo ABC1 y baja a `r P("F3", "Sí", "gse", "D-E")` en el D-E.
+
+### Aporte de las instituciones al desarrollo {#f4}
+
+```{r}
+bateria("F4",
+  c(F4_1 = "El Gobierno Central", F4_2 = "El Gobierno Regional", F4_3 = "El municipio",
+    F4_4 = "Las empresas de la región", F4_5 = "Diputados y senadores de la región",
+    F4_6 = "Las organizaciones sociales de la región", F4_7 = "Las universidades de la región",
+    F4_8 = "Los medios de comunicación regionales"),
+  colores_escala(c("Aporta nada", "Aporta poco", APORTA), 2), APORTA, "Aporta mucho o algo",
+  "Por favor indíqueme si en su opinión las siguientes instituciones y autoridades aportan mucho, algo, poco o nada al desarrollo de esta región.")
+```
+
+Los medios de comunicación regionales (`r P("F4_8", APORTA)`) y las universidades de la región (`r P("F4_7", APORTA)`) son las instituciones cuyo aporte es más reconocido. El Gobierno Central (`r P("F4_1", APORTA)`) y los diputados y senadores (`r P("F4_5", APORTA)`) quedan muy por debajo de las instituciones de la región. El aporte del municipio se valora más en la provincia de Magallanes (`r P("F4_3", APORTA, "territorio", RM)`) que en el resto de la región (`r P("F4_3", APORTA, "territorio", RR)`). El Gobierno Regional es reconocido por `r P("F4_2", APORTA, "gse", "ABC1")` del grupo ABC1 y por `r P("F4_2", APORTA, "gse", "D-E")` del D-E.
+
+## Oportunidades futuras
+
+### Oportunidades de trabajo en diez años {#i1}
+
+```{r}
+bateria("I1",
+  c(I1_1 = "Agricultura y derivados", I1_2 = "Turismo", I1_3 = "Empleo en el sector público",
+    I1_4 = "Pesca", I1_5 = "Ganadería y productos derivados",
+    I1_6 = "Petróleo, hidrocarburos y derivados", I1_7 = "Hidrógeno verde y derivados",
+    I1_8 = "Comercio"),
+  colores_escala(c(MENOS, "Va a ser igual", MAS), 1, "Va a ser igual"), MAS, MAS,
+  "Imagine el futuro de la región de Magallanes de aquí a 10 años más. ¿Usted cree que habrá más o menos oportunidades para trabajar en las siguientes áreas?")
+```
+
+El turismo (`r P("I1_2", MAS)`) y el hidrógeno verde (`r P("I1_7", MAS)`) concentran las expectativas de más empleo, seguidos del comercio (`r P("I1_8", MAS)`). En la pesca hay más personas que esperan menos oportunidades (`r P("I1_4", MENOS)`) que más (`r P("I1_4", MAS)`), y en la agricultura las opiniones están divididas. La expectativa sobre el hidrógeno verde es más alta en la provincia de Magallanes (`r P("I1_7", MAS, "territorio", RM)`) que en el resto de la región (`r P("I1_7", MAS, "territorio", RR)`), y en el grupo ABC1 (`r P("I1_7", MAS, "gse", "ABC1")`) que en el D-E (`r P("I1_7", MAS, "gse", "D-E")`).

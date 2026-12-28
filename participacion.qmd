@@ -1,0 +1,68 @@
+---
+title: "Participación *y medioambiente*"
+pagetitle: "Participación y medioambiente · Barómetro Regional Magallanes 2024"
+subtitle: "Confianza en las personas, participación en organizaciones sociales y experiencia de problemas socioambientales"
+description: "Confianza en las personas, participación en organizaciones sociales y experiencia de problemas socioambientales. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/participacion.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Gimnasio de Cerro Sombrero, Primavera", "52° 46′ 33″ S · 69° 17′ 27″ O")
+```
+
+```{r}
+principales(
+  c(P("C1", CONFIAR),
+    "cree que se puede confiar en las personas."),
+  c(P("C2", "Sí"),
+    "participa activamente en alguna organización social."),
+  c(P("D1_6", AFEC),
+    "se ha sentido afectado, o su familia, por la alteración del paisaje y el deterioro del patrimonio natural.")
+)
+```
+
+## Confianza y participación
+
+### Confianza en las personas {#c1}
+
+```{r}
+bloque("C1", "Usted diría que en general…", orden = "fijo")
+```
+
+Algo más de la mitad (`r P("C1", CONFIAR)`) cree que se puede confiar en las personas. La confianza depende con mucha claridad del nivel socioeconómico: alcanza `r P("C1", CONFIAR, "gse", "ABC1")` en el grupo ABC1 y baja a `r P("C1", CONFIAR, "gse", "D-E")` en el D-E. También es menor entre las personas de 60 años o más (`r P("C1", CONFIAR, "edad", "60+")`).
+
+### Participación en organizaciones sociales {#c2}
+
+```{r}
+bloque("C2", "¿Participa usted activamente en organizaciones sociales tales como juntas de vecinos, clubes deportivos, agrupaciones culturales, grupos de voluntariado o agrupaciones de intereses como partidos políticos y sindicatos?", orden = "fijo")
+```
+
+`r P("C2", "Sí")` participa activamente en alguna organización. La participación aumenta con la edad, desde `r P("C2", "Sí", "edad", "18-29")` entre los más jóvenes hasta `r P("C2", "Sí", "edad", "60+")` entre las personas de 60 años o más, y es mayor entre los hombres (`r P("C2", "Sí", "sexo", "Hombre")`) que entre las mujeres (`r P("C2", "Sí", "sexo", "Mujer")`). El nivel socioeconómico casi no la modifica.
+
+### Tipo de organización {#organizacion}
+
+```{r}
+bloque("organizacion", "¿En qué tipo de organización participa? Pregunta abierta, codificada.",
+  cruzar = FALSE, nota = paste0("Responden quienes participan en alguna organización (", sum(!is.na(br$organizacion)), " entrevistas); por su número se informa solo el total."))
+```
+
+Entre quienes participan predominan las organizaciones deportivas (`r P("organizacion", "Deportiva")`) y las juntas de vecinos (`r P("organizacion", "Junta de vecinos")`).
+
+## Problemas socioambientales
+
+### Situaciones que han afectado a las personas o a su familia {#d1}
+
+```{r}
+multiple("D1",
+  c(D1_1 = "Instalación o funcionamiento de centrales energéticas",
+    D1_2 = "Instalación o funcionamiento de faenas mineras",
+    D1_3 = "Efectos de la pesca industrial sobre el mar y las caletas",
+    D1_4 = "Contaminación del agua o aire", D1_5 = "Contaminación del suelo",
+    D1_6 = "Alteración del paisaje y deterioro del patrimonio natural",
+    D1_7 = "Construcción de autopistas y carreteras"),
+  "En las regiones a veces hay problemas relacionados con la actividad económica y el medio ambiente. En la Región de Magallanes, ¿usted o su familia se han sentido afectados por alguna de las siguientes situaciones?",
+  si = AFEC, nota = "Porcentaje que responde «Sí, me he sentido afectado».")
+```
+
+La alteración del paisaje y el deterioro del patrimonio natural es la situación más extendida (`r P("D1_6", AFEC)`), seguida de la contaminación del agua o aire (`r P("D1_4", AFEC)`). La experiencia de estos problemas es bastante mayor fuera de la provincia de Magallanes: en el resto de la región casi la mitad se ha sentido afectada por la alteración del paisaje (`r P("D1_6", AFEC, "territorio", RR)` frente a `r P("D1_6", AFEC, "territorio", RM)`), y la proporción supera el doble en contaminación del agua o aire (`r P("D1_4", AFEC, "territorio", RR)` frente a `r P("D1_4", AFEC, "territorio", RM)`) y en los efectos de la pesca industrial (`r P("D1_3", AFEC, "territorio", RR)` frente a `r P("D1_3", AFEC, "territorio", RM)`).

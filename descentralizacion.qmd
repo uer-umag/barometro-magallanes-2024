@@ -1,0 +1,78 @@
+---
+title: "Descentralización *y democracia*"
+pagetitle: "Descentralización y democracia · Barómetro Regional Magallanes 2024"
+subtitle: "Qué nivel de autoridad debería decidir, cómo se evalúa la descentralización y cuánto se apoya la democracia"
+description: "Qué nivel de autoridad debería decidir, cómo se evalúa la descentralización y cuánto se apoya la democracia. Barómetro Regional Magallanes 2024, Unidad de Estudios Regionales (UER), Universidad de Magallanes."
+title-block-banner: img/fotos/descentralizacion.jpg
+---
+
+```{r}
+source("R/setup_web.R")
+credito_foto("Muelle Arturo Prat, Punta Arenas", "53° 10′ 10″ S · 70° 54′ 25″ O")
+```
+
+```{r}
+principales(
+  c(P("G1_4", REG),
+    "prefiere que las autoridades regionales decidan sobre vivienda y desarrollo urbano. La opción regional es la más frecuente en las nueve materias consultadas."),
+  c(P("G2", CENTRAL),
+    "cree que en el último tiempo ha aumentado el centralismo."),
+  c(P("H1", DEMO),
+    "considera que la democracia es preferible a cualquier otra forma de gobierno.")
+)
+```
+
+## Descentralización
+
+### Quién debería tomar las decisiones {#g1}
+
+```{r}
+stopifnot(all(map_lgl(paste0("G1_", 1:9), \(v) P_num(v, REG) > max(P_num(v, NAC), P_num(v, COM)))),
+          all(map_lgl(paste0("G1_", 1:9), \(v) P_num(v, REG, "territorio", RM) > P_num(v, REG, "territorio", RR))))
+bateria("G1",
+  c(G1_1 = "Salud pública", G1_2 = "Educación pública básica y media",
+    G1_3 = "Administración del transporte público", G1_4 = "Vivienda y desarrollo urbano",
+    G1_5 = "Protección del medioambiente", G1_6 = "Construcción de grandes obras públicas",
+    G1_7 = "Localización de grandes empresas e industrias", G1_8 = "Seguridad y orden público",
+    G1_9 = "Fomento productivo"),
+  setNames(c(VIOLETA, AGUA, GRIS_CAT), c(NAC, REG, COM)), REG, REG,
+  "En su opinión, ¿quién debería tomar las decisiones sobre…? ¿Las autoridades nacionales, las autoridades regionales o las autoridades comunales?")
+```
+
+En las nueve materias consultadas, la respuesta más frecuente es que decidan las autoridades regionales. Esa preferencia es más amplia en vivienda y desarrollo urbano (`r P("G1_4", REG)`), transporte público (`r P("G1_3", REG)`) y fomento productivo (`r P("G1_9", REG)`). Las autoridades nacionales reciben su mayor apoyo en las grandes obras públicas (`r P("G1_6", NAC)`) y en la educación (`r P("G1_2", NAC)`). La opción regional es más fuerte en la provincia de Magallanes en todas las materias; en el resto de la región crece la opción comunal, por ejemplo en salud (`r P("G1_1", COM, "territorio", RR)` frente a `r P("G1_1", COM, "territorio", RM)`) y en seguridad (`r P("G1_8", COM, "territorio", RR)` frente a `r P("G1_8", COM, "territorio", RM)`).
+
+### Centralismo o autonomía {#g2}
+
+```{r}
+bloque("G2", "Pensando en la situación actual de la Región de Magallanes, ¿usted cree que en el último tiempo…?", orden = "fijo")
+```
+
+Más de la mitad (`r P("G2", CENTRAL)`) cree que en el último tiempo ha aumentado el centralismo. La lectura cambia con la edad: entre quienes tienen 18 a 29 años predomina la idea de una mayor autonomía (`r P("G2", AUTON, "edad", "18-29")`), mientras que desde los 45 años más de seis de cada diez perciben más centralismo.
+
+### Elección de gobernadores y traspaso de competencias {#g3}
+
+```{r}
+bloque("G3", "Según lo que usted sabe o conoce, ¿la elección de gobernadores y el traspaso de competencias y atribuciones a los gobiernos regionales…?",
+  orden = "escala", n_neg = 1, neutral = "Ha dejado las cosas más o menos igual que antes")
+```
+
+La mitad (`r P("G3", "Ha dejado las cosas más o menos igual que antes")`) opina que la elección de gobernadores y el traspaso de competencias han dejado las cosas más o menos igual que antes. El resto se reparte en proporciones similares entre quienes ven un impulso al desarrollo y quienes ven más problemas.
+
+## Democracia e identificación política
+
+### Preferencia por tipo de gobierno {#h1}
+
+```{r}
+bloque("H1", "¿Con cuál de las siguientes frases acerca de la democracia usted está más de acuerdo?", orden = "fijo")
+```
+
+`r P("H1", DEMO)` de las personas considera que la democracia es preferible a cualquier otra forma de gobierno. Una de cada cinco (`r P("H1", LOMISMO)`) se muestra indiferente ante el tipo de régimen y `r P("H1", AUTOR)` justificaría, en algunas circunstancias, un gobierno autoritario. El apoyo a la democracia es similar por sexo, edad y territorio, pero varía por nivel socioeconómico: `r P("H1", DEMO, "gse", "ABC1")` en el grupo ABC1 y `r P("H1", DEMO, "gse", "D-E")` en el D-E, donde la indiferencia llega a `r P("H1", LOMISMO, "gse", "D-E")`.
+
+### Posición política {#h2}
+
+```{r}
+bloque("H2", "Pensando en la posición política que usted tiene o por la que se siente más representado, ¿dónde se ubicaría usted?", orden = "fijo",
+  nota = "«Ninguna» se registró solo cuando la persona la mencionó espontáneamente.")
+```
+
+La respuesta más frecuente es no identificarse con ninguna posición (`r P("H2", "Ninguna")`); el resto se distribuye de manera pareja entre las cinco alternativas, de izquierda a derecha. La falta de identificación es mayor entre las mujeres (`r P("H2", "Ninguna", "sexo", "Mujer")`), entre quienes tienen 18 a 29 años (`r P("H2", "Ninguna", "edad", "18-29")`) y en el grupo D-E (`r P("H2", "Ninguna", "gse", "D-E")`).
